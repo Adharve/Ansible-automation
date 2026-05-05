@@ -1,0 +1,4 @@
+---
+db_name: "app_database"
+db_user: "app_user"
+# The password for this user is stored in vault.yml

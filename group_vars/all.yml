@@ -1,0 +1,6 @@
+---
+# Variables applicable to all hosts
+admin_user: "ansible_admin"
+admin_user_groups: "wheel"
+web_server_port: 80
+db_port: 3306

@@ -1,0 +1,4 @@
+---
+# This file should be encrypted using: ansible-vault encrypt group_vars/vault.yml
+# Command to run playbook: ansible-playbook site.yml --ask-vault-pass
+vault_db_password: "SuperSecretPassword123!"

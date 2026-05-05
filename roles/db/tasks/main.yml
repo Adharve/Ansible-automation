@@ -1,0 +1,40 @@
+---
+- name: Install MariaDB server and MySQL python module
+  dnf:
+    name: 
+      - mariadb-server
+      - python3-PyMySQL
+    state: present
+  tags: [db, packages]
+
+- name: Start and enable MariaDB service
+  service:
+    name: mariadb
+    state: started
+    enabled: yes
+  tags: [db, services]
+
+- name: Configure firewalld to allow MySQL/MariaDB traffic
+  ansible.posix.firewalld:
+    port: "{{ db_port }}/tcp"
+    permanent: yes
+    state: enabled
+    immediate: yes
+  tags: [db, firewall]
+
+- name: Create database
+  community.mysql.mysql_db:
+    name: "{{ db_name }}"
+    state: present
+    login_unix_socket: /var/lib/mysql/mysql.sock
+  tags: [db, config]
+
+- name: Create database user and grant permissions
+  community.mysql.mysql_user:
+    name: "{{ db_user }}"
+    password: "{{ vault_db_password }}"
+    priv: "{{ db_name }}.*:ALL"
+    state: present
+    host: "%"
+    login_unix_socket: /var/lib/mysql/mysql.sock
+  tags: [db, config]

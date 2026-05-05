@@ -1,0 +1,19 @@
+---
+- name: Ensure admin user is created
+  user:
+    name: "{{ admin_user }}"
+    groups: "{{ admin_user_groups }}"
+    append: yes
+    state: present
+    create_home: yes
+  tags: [common, users]
+
+- name: Install common utility packages
+  dnf:
+    name:
+      - vim
+      - curl
+      - git
+      - wget
+    state: present
+  tags: [common, packages]

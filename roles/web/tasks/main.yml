@@ -1,0 +1,31 @@
+---
+- name: Install Apache web server (httpd)
+  dnf:
+    name: httpd
+    state: present
+  tags: [web, packages]
+
+- name: Start and enable httpd service
+  service:
+    name: httpd
+    state: started
+    enabled: yes
+  tags: [web, services]
+
+- name: Configure firewalld to allow HTTP traffic
+  ansible.posix.firewalld:
+    service: http
+    permanent: yes
+    state: enabled
+    immediate: yes
+  tags: [web, firewall]
+
+- name: Deploy dynamic web page from template
+  template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+    owner: apache
+    group: apache
+    mode: '0644'
+  notify: restart httpd
+  tags: [web, template]
